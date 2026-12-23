@@ -1,11 +1,17 @@
 """Penguin ML – simple GUI (Streamlit).
 
 Run NB1_clustering.ipynb and NB2_classification.ipynb first (they create the .joblib files),
-then start the app with:   streamlit run app.py
+then start the app from the project root with:   streamlit run app/app.py
 """
+from pathlib import Path
+
 import joblib
 import pandas as pd
 import streamlit as st
+
+# app/app.py -> parent is app/, parent.parent is the project root
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODELS_DIR = BASE_DIR / "models"
 
 st.set_page_config(page_title="Penguin ML", page_icon="🐧")
 st.title("🐧 Penguin ML Project")
@@ -18,13 +24,13 @@ NUMERIC = ["bill_length_mm", "bill_depth_mm", "flipper_length_mm", "body_mass_g"
 @st.cache_resource
 def load_models():
     return {
-        "clf": joblib.load("classifier.joblib"),
-        "scaler_nb2": joblib.load("scaler_nb2.joblib"),
-        "le": joblib.load("label_encoder.joblib"),
-        "clf_columns": joblib.load("feature_columns.joblib"),
-        "kmeans": joblib.load("kmeans_model.joblib"),
-        "scaler_nb1": joblib.load("scaler_nb1.joblib"),
-        "km_columns": joblib.load("cluster_feature_columns.joblib"),
+        "clf": joblib.load(MODELS_DIR / "classifier.joblib"),
+        "scaler_nb2": joblib.load(MODELS_DIR / "scaler_nb2.joblib"),
+        "le": joblib.load(MODELS_DIR / "label_encoder.joblib"),
+        "clf_columns": joblib.load(MODELS_DIR / "feature_columns.joblib"),
+        "kmeans": joblib.load(MODELS_DIR / "kmeans_model.joblib"),
+        "scaler_nb1": joblib.load(MODELS_DIR / "scaler_nb1.joblib"),
+        "km_columns": joblib.load(MODELS_DIR / "cluster_feature_columns.joblib"),
     }
 
 

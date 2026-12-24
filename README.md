@@ -3,7 +3,7 @@
 Machine Learning course project (Helwan National University – FCI, Fall 2026/2027).
 Dataset: Palmer Penguins (`penguins.csv`, 344 rows).
 
-## Files
+## File
 | File | Purpose |
 |------|---------|
 | `NB1_clustering.ipynb` | EDA, cleaning (missing values, duplicates, outliers), encoding, scaling, PCA, clustering (K-Means, DBSCAN, Agglomerative) |

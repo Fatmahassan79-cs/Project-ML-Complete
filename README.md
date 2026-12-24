@@ -1,4 +1,4 @@
-# Penguin ML Project
+# Penguin ML project 
 
 Machine Learning course project (Helwan National University – FCI, Fall 2026/2027).
 Dataset: Palmer Penguins (`penguins.csv`, 344 rows).
